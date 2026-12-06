@@ -35,6 +35,13 @@
       "game": "RIVALS",
       "description": "Minecraft sounds, music, the font, rank icons, item slots, the logo and a night sky.",
       "config": "packs/minecraft-classic-font-night.json"
+    },
+    {
+      "id": "no-textures-rivals",
+      "name": "No Textures (RIVALS)",
+      "game": "RIVALS",
+      "description": "Removes Rivals' map and surface textures from the cache, so surfaces go smooth and players stand out. Models are left alone.",
+      "config": "packs/no-textures-rivals.json"
     }
   ],
   "fingerprints": {
