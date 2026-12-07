@@ -64,7 +64,7 @@ float4 Lanterns(float phi, float e, float pixel, float clock, float band, float 
     // Its light: brightest low down where the flame is, deep orange toward the top, the flame
     // flickering a little.
     float flicker = 0.85 + (0.15 * Noise2(float2((Ease(clock) * 18.0) + (Hash3(id) * 50.0), layer)));
-    float3 colour = lerp(float3(1.00, 0.84, 0.48), float3(0.86, 0.30, 0.06), t) * flicker;
+    float3 colour = lerp(LANTERN_COLOUR, float3(0.86, 0.30, 0.06), t) * flicker;
     // Faint ribs of the frame where the lantern is big enough to show them.
     float ribs = 1.0 - (0.18 * saturate((half_ / pixel) - 6.0) * step(0.80, frac((d.x / (2.0 * width)) * 4.0 + 0.5)));
     colour *= ribs;

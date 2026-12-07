@@ -1,0 +1,733 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-25T12:00:00Z",
+  "title": "Design System: rbxcache",
+  "extensions": {
+    "colorMeta": {
+      "rail-purple": {
+        "role": "primary",
+        "displayName": "Rail Purple",
+        "canonical": "#2A1250",
+        "tonalRamp": [
+          "#0D061B",
+          "#281E40",
+          "#463867",
+          "#665592",
+          "#8776B6",
+          "#A99BD2",
+          "#CCC2EE",
+          "#F0E9FF"
+        ]
+      },
+      "rail-purple-hover": {
+        "role": "primary",
+        "displayName": "Rail Purple Hover",
+        "canonical": "#341960",
+        "tonalRamp": [
+          "#0D061D",
+          "#281C42",
+          "#46376C",
+          "#675398",
+          "#8874BC",
+          "#A99AD7",
+          "#CCC1F2",
+          "#F1E8FF"
+        ]
+      },
+      "rail-purple-active": {
+        "role": "primary",
+        "displayName": "Rail Purple Active",
+        "canonical": "#3D1E70",
+        "tonalRamp": [
+          "#0E051F",
+          "#291B46",
+          "#473570",
+          "#68509E",
+          "#8972C3",
+          "#AA98DD",
+          "#CDC0F7",
+          "#F1E8FF"
+        ]
+      },
+      "rail-ink": {
+        "role": "primary",
+        "displayName": "Rail Ink",
+        "canonical": "#CDBFE6",
+        "tonalRamp": [
+          "#0D0913",
+          "#282132",
+          "#463D55",
+          "#665B7A",
+          "#887B9D",
+          "#A99FBC",
+          "#CDC5DB",
+          "#F1EBFC"
+        ]
+      },
+      "rail-dim": {
+        "role": "primary",
+        "displayName": "Rail Dim",
+        "canonical": "#AA98CE",
+        "tonalRamp": [
+          "#0D0817",
+          "#282038",
+          "#473B5D",
+          "#675885",
+          "#8979A8",
+          "#AA9DC6",
+          "#CDC3E4",
+          "#F1EAFF"
+        ]
+      },
+      "accent-violet": {
+        "role": "primary",
+        "displayName": "Accent Violet",
+        "canonical": "#B79BFF",
+        "tonalRamp": [
+          "#0E0421",
+          "#291A48",
+          "#483374",
+          "#694EA2",
+          "#8A70C7",
+          "#AA97E1",
+          "#CDBFFA",
+          "#F1E7FF"
+        ]
+      },
+      "highlight-lilac": {
+        "role": "primary",
+        "displayName": "Highlight Lilac",
+        "canonical": "#D9C9F7",
+        "tonalRamp": [
+          "#0D0815",
+          "#282135",
+          "#463C58",
+          "#67597E",
+          "#887AA1",
+          "#AA9EBF",
+          "#CDC4DF",
+          "#F1EBFE"
+        ]
+      },
+      "on-air-lime": {
+        "role": "secondary",
+        "displayName": "On-Air Lime",
+        "canonical": "#C6F432",
+        "tonalRamp": [
+          "#060F00",
+          "#1B2C00",
+          "#344C00",
+          "#4E6F00",
+          "#6E9200",
+          "#93B433",
+          "#BAD67B",
+          "#E3F9B8"
+        ]
+      },
+      "live-red": {
+        "role": "secondary",
+        "displayName": "Live Red",
+        "canonical": "#FF3B47",
+        "tonalRamp": [
+          "#280000",
+          "#550000",
+          "#87000B",
+          "#BC001D",
+          "#E53640",
+          "#FF726F",
+          "#FFA59F",
+          "#FFD6D0"
+        ]
+      },
+      "warn-amber": {
+        "role": "secondary",
+        "displayName": "Warn Amber",
+        "canonical": "#F0B24C",
+        "tonalRamp": [
+          "#180600",
+          "#3A1E00",
+          "#603800",
+          "#885500",
+          "#AC7707",
+          "#C99C57",
+          "#E7C38E",
+          "#FFEAC4"
+        ]
+      },
+      "danger-coral": {
+        "role": "secondary",
+        "displayName": "Danger Coral",
+        "canonical": "#FF636B",
+        "tonalRamp": [
+          "#230000",
+          "#4E000B",
+          "#7C0D1F",
+          "#AE2334",
+          "#D64B54",
+          "#F17D7F",
+          "#FFACAB",
+          "#FFDAD8"
+        ]
+      },
+      "danger-coral-hover": {
+        "role": "secondary",
+        "displayName": "Danger Coral Hover",
+        "canonical": "#FF8A90",
+        "tonalRamp": [
+          "#230000",
+          "#4E000B",
+          "#7C0D1F",
+          "#AE2334",
+          "#D64B54",
+          "#F17D7F",
+          "#FFACAB",
+          "#FFDAD8"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#0E0B14",
+        "tonalRamp": [
+          "#0C0A0E",
+          "#26242A",
+          "#434049",
+          "#625F6A",
+          "#84808C",
+          "#A6A3AD",
+          "#CAC8D0",
+          "#EFEDF3"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#17121F",
+        "tonalRamp": [
+          "#0C0A0F",
+          "#26232C",
+          "#44404B",
+          "#635E6D",
+          "#857F8F",
+          "#A7A2B0",
+          "#CBC7D2",
+          "#F0EDF5"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#1F182A",
+        "tonalRamp": [
+          "#0C0A10",
+          "#27232E",
+          "#443F4E",
+          "#645D71",
+          "#867E93",
+          "#A8A1B3",
+          "#CBC6D5",
+          "#F0ECF7"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field",
+        "canonical": "#211A2E",
+        "tonalRamp": [
+          "#0C0A11",
+          "#27232F",
+          "#443F50",
+          "#645D73",
+          "#857E95",
+          "#A7A1B5",
+          "#CBC6D6",
+          "#F0ECF8"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised",
+        "canonical": "#261D35",
+        "tonalRamp": [
+          "#0C0912",
+          "#272230",
+          "#453E52",
+          "#655C76",
+          "#867D98",
+          "#A8A1B8",
+          "#CCC6D8",
+          "#F0ECFA"
+        ]
+      },
+      "raised-hover": {
+        "role": "neutral",
+        "displayName": "Raised Hover",
+        "canonical": "#34284A",
+        "tonalRamp": [
+          "#0D0914",
+          "#272134",
+          "#453D57",
+          "#655A7D",
+          "#877BA0",
+          "#A99FBE",
+          "#CCC4DE",
+          "#F0EBFE"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "canonical": "#342A46",
+        "tonalRamp": [
+          "#0C0913",
+          "#272231",
+          "#453E54",
+          "#655B78",
+          "#867C9B",
+          "#A8A0BA",
+          "#CCC5DA",
+          "#F0ECFB"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#F4F1FA",
+        "tonalRamp": [
+          "#0B0B0D",
+          "#262428",
+          "#434146",
+          "#626067",
+          "#838188",
+          "#A6A4AA",
+          "#CAC8CD",
+          "#EFEEF1"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#B9B2C6",
+        "tonalRamp": [
+          "#0C0A10",
+          "#26232C",
+          "#443F4C",
+          "#645E6E",
+          "#857F90",
+          "#A7A2B1",
+          "#CBC7D3",
+          "#F0EDF6"
+        ]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "Dim",
+        "canonical": "#968DA8",
+        "tonalRamp": [
+          "#0C0A11",
+          "#27222F",
+          "#443E50",
+          "#645D74",
+          "#867E96",
+          "#A8A1B6",
+          "#CBC6D7",
+          "#F0ECF9"
+        ]
+      },
+      "kind-image": {
+        "role": "tertiary",
+        "displayName": "Kind: Image Teal",
+        "canonical": "#56CCAA",
+        "tonalRamp": [
+          "#001108",
+          "#002F21",
+          "#00503C",
+          "#007459",
+          "#25977A",
+          "#67B79E",
+          "#9BD8C3",
+          "#CEFAEA"
+        ]
+      },
+      "kind-audio": {
+        "role": "tertiary",
+        "displayName": "Kind: Audio Orange",
+        "canonical": "#F4AE5C",
+        "tonalRamp": [
+          "#190500",
+          "#3C1C00",
+          "#623600",
+          "#8B5200",
+          "#B07325",
+          "#CD9A61",
+          "#EAC195",
+          "#FFE9C9"
+        ]
+      },
+      "kind-mesh": {
+        "role": "tertiary",
+        "displayName": "Kind: Mesh Blue",
+        "canonical": "#68AAFF",
+        "tonalRamp": [
+          "#000A23",
+          "#03244C",
+          "#134179",
+          "#2761A9",
+          "#4984CE",
+          "#77A8E7",
+          "#A5CCFF",
+          "#D5F1FF"
+        ]
+      },
+      "kind-model": {
+        "role": "tertiary",
+        "displayName": "Kind: Model Violet",
+        "canonical": "#B28EFF",
+        "tonalRamp": [
+          "#0F0323",
+          "#2B174C",
+          "#4A2F7A",
+          "#6C4AAA",
+          "#8D6CD0",
+          "#AD94E8",
+          "#CFBDFF",
+          "#F3E6FF"
+        ]
+      },
+      "kind-video": {
+        "role": "tertiary",
+        "displayName": "Kind: Video Pink",
+        "canonical": "#F680BE",
+        "tonalRamp": [
+          "#1D0010",
+          "#430A2C",
+          "#6D204C",
+          "#9A366E",
+          "#C05990",
+          "#DC85B1",
+          "#F8B1D3",
+          "#FFDDF6"
+        ]
+      },
+      "kind-font": {
+        "role": "tertiary",
+        "displayName": "Kind: Font Cyan",
+        "canonical": "#6ED6E8",
+        "tonalRamp": [
+          "#000F15",
+          "#002C35",
+          "#004C58",
+          "#006F7E",
+          "#2E91A1",
+          "#6AB2BF",
+          "#9DD4DE",
+          "#D0F7FE"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Page Title",
+        "purpose": "The page title in condensed caps, with a tally at its right."
+      },
+      "title": {
+        "displayName": "Pack Name",
+        "purpose": "A pack's name in its lower-third row."
+      },
+      "headline": {
+        "displayName": "Card Heading",
+        "purpose": "A card's heading; 24px for empty states."
+      },
+      "nav": {
+        "displayName": "Rail Row",
+        "purpose": "Navigation rail rows."
+      },
+      "score": {
+        "displayName": "Scorebug Value",
+        "purpose": "Scorebug values; numbers in blocks go to 800."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Primary and outline buttons; secondary and danger use 600 at 15px, 0.08em."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Keys, column heads, tags, pills, chips, tally labels (12-15px, 0.1-0.16em)."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The line under a page title, in Muted."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose and table cells."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Small prose."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "IDs, hashes and raw text."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "The lowercase pirxcy wordmark only (38px rail, 46px Info, 52-120px splash)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "window",
+        "value": "0 12px 32px rgba(0,0,0,0.59)",
+        "purpose": "egui windows."
+      },
+      {
+        "name": "popup",
+        "value": "0 6px 18px rgba(0,0,0,0.51)",
+        "purpose": "Menus and combo boxes."
+      },
+      {
+        "name": "modal",
+        "value": "0 16px 48px rgba(0,0,0,0.59)",
+        "purpose": "Dialogs, over a rgba(0,0,0,0.55) backdrop."
+      },
+      {
+        "name": "toast",
+        "value": "0 8px 24px rgba(0,0,0,0.55)",
+        "purpose": "The toast."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.33, 1, 0.68, 1)",
+        "purpose": "Cubic ease-out, 1-(1-t)^3, for every fade, rise and wipe."
+      },
+      {
+        "name": "page-fade",
+        "value": "150ms ease-out",
+        "purpose": "A page fades in when it opens."
+      },
+      {
+        "name": "modal",
+        "value": "150ms ease-out",
+        "purpose": "A dialog fades and rises 8px."
+      },
+      {
+        "name": "switch",
+        "value": "150ms",
+        "purpose": "The switch knob slides and the bar turns lime."
+      },
+      {
+        "name": "toast",
+        "value": "180ms in, 4000ms hold, 250ms out",
+        "purpose": "The toast rises 12px and fades in, then fades out."
+      },
+      {
+        "name": "splash",
+        "value": "150ms in, 200ms out",
+        "purpose": "Loading screen fade."
+      },
+      {
+        "name": "on-air-wipe",
+        "value": "300ms ease-out",
+        "purpose": "The ON AIR band wipes in from the left."
+      },
+      {
+        "name": "scorebug-flash",
+        "value": "600ms linear decay",
+        "purpose": "A changed scorebug segment flashes a 35% lime wash that fades out."
+      },
+      {
+        "name": "focus-highlight",
+        "value": "exponential approach, 30/s lead, 12/s tail",
+        "purpose": "The Browse table's purple focus bar stretches to the next row."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "instant",
+        "purpose": "All of the above become instant when Windows animation effects are off or the app's animations are switched off."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "pack-row-stack",
+        "value": "560px",
+        "purpose": "Pack row actions go under the text below this inner width."
+      },
+      {
+        "name": "rail-compact",
+        "value": "600px (height)",
+        "purpose": "Rail group gaps shrink from 18px to 8px."
+      },
+      {
+        "name": "sky-tile-min",
+        "value": "220px",
+        "purpose": "Minimum sky tile width; the grid fits as many columns as it can."
+      },
+      {
+        "name": "page-max",
+        "value": "1040px",
+        "purpose": "Widest page column; 320px minimum."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action on a row or page: a white block of condensed caps.",
+      "html": "<button class=\"ds-btn-primary\">Apply</button>",
+      "css": ".ds-btn-primary{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-weight:700;font-size:16px;letter-spacing:.1em;background:#F4F1FA;color:#0E0B14;border:2px solid #F4F1FA;border-radius:0;height:38px;min-width:120px;padding:0 18px;cursor:pointer}.ds-btn-primary:hover{background:#D9C9F7;border-color:#D9C9F7}.ds-btn-primary:active{background:#B79BFF;border-color:#B79BFF}.ds-btn-primary:focus-visible{outline:2px solid #B79BFF;outline-offset:3px}.ds-btn-primary:disabled{opacity:.4;cursor:default}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "A second action beside a primary one: a white outline.",
+      "html": "<button class=\"ds-btn-outline\">Switch off</button>",
+      "css": ".ds-btn-outline{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-weight:700;font-size:16px;letter-spacing:.1em;background:transparent;color:#F4F1FA;border:2px solid #F4F1FA;border-radius:0;height:38px;min-width:120px;padding:0 18px;cursor:pointer}.ds-btn-outline:hover{background:#34284A}.ds-btn-outline:active{background:#F4F1FA;color:#0E0B14}.ds-btn-outline:focus-visible{outline:2px solid #B79BFF;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Any other action: a flat block in the control colour.",
+      "html": "<button class=\"ds-btn-secondary\">Update</button>",
+      "css": ".ds-btn-secondary{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-weight:600;font-size:15px;letter-spacing:.08em;background:#261D35;color:#F4F1FA;border:1px solid #261D35;border-radius:0;height:32px;padding:0 14px;cursor:pointer}.ds-btn-secondary:hover{background:#34284A;border-color:#F4F1FA}.ds-btn-secondary:active{background:#F4F1FA;color:#0E0B14}.ds-btn-secondary:focus-visible{outline:2px solid #B79BFF;outline-offset:3px}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "An action that removes something: coral caps on a flat block.",
+      "html": "<button class=\"ds-btn-danger\">Delete</button>",
+      "css": ".ds-btn-danger{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-weight:600;font-size:15px;letter-spacing:.08em;background:#261D35;color:#FF636B;border:1px solid #261D35;border-radius:0;height:32px;padding:0 14px;cursor:pointer}.ds-btn-danger:hover{background:#34284A;border-color:#FF636B}.ds-btn-danger:active{background:#FF636B;color:#0E0B14}.ds-btn-danger:focus-visible{outline:2px solid #B79BFF;outline-offset:3px}"
+    },
+    {
+      "name": "Destroy Button",
+      "kind": "button",
+      "refersTo": "button-destroy",
+      "description": "The confirm of a dialog that deletes: a solid coral block.",
+      "html": "<button class=\"ds-btn-destroy\">Delete</button>",
+      "css": ".ds-btn-destroy{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-weight:700;font-size:16px;letter-spacing:.1em;background:#FF636B;color:#0E0B14;border:2px solid #FF636B;border-radius:0;height:38px;min-width:120px;padding:0 18px;cursor:pointer}.ds-btn-destroy:hover{background:#FF8A90;border-color:#FF8A90}.ds-btn-destroy:active{background:#F4F1FA;border-color:#F4F1FA}.ds-btn-destroy:focus-visible{outline:2px solid #B79BFF;outline-offset:3px}"
+    },
+    {
+      "name": "Rail",
+      "kind": "nav",
+      "refersTo": "nav-row",
+      "description": "The purple navigation rail: condensed caps rows with a count at the right.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-rail-row is-active\" tabindex=\"0\">Packs<span>5</span></a><a class=\"ds-rail-row\" tabindex=\"0\">Skies</a><a class=\"ds-rail-row\" tabindex=\"0\">Configs<span>1 on</span></a></nav>",
+      "css": ".ds-rail{background:#2A1250;width:232px;padding:16px;display:flex;flex-direction:column;gap:2px;box-sizing:border-box}.ds-rail-row{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-weight:600;font-size:18px;letter-spacing:.05em;color:#CDBFE6;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 14px;cursor:pointer}.ds-rail-row span{font-size:15px;color:#AA98CE}.ds-rail-row:hover{background:#341960;color:#F4F1FA}.ds-rail-row.is-active{background:#3D1E70;color:#F4F1FA}.ds-rail-row.is-active span{color:#F4F1FA}.ds-rail-row:focus-visible{outline:1px solid #F4F1FA;outline-offset:-2px}"
+    },
+    {
+      "name": "List Tab",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Browse tabs: a square in the kind's hue, the name and its count; the open one has a white bar.",
+      "html": "<div class=\"ds-tabs\"><a class=\"ds-tab is-open\"><i style=\"background:#F4F1FA\"></i>All<b>2,421</b></a><a class=\"ds-tab\"><i style=\"background:#56CCAA\"></i>Images<b>497</b></a><a class=\"ds-tab\"><i style=\"background:#F4AE5C\"></i>Sounds<b>94</b></a></div>",
+      "css": ".ds-tabs{display:flex;gap:22px;background:#0E0B14;padding:8px}.ds-tab{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-weight:700;font-size:16px;letter-spacing:.06em;color:#B9B2C6;height:34px;display:flex;align-items:center;gap:6px;border-bottom:3px solid transparent;cursor:pointer}.ds-tab i{width:8px;height:8px}.ds-tab b{font-weight:600;font-size:14px;color:#968DA8}.ds-tab:hover{color:#F4F1FA;border-bottom-color:#342A46}.ds-tab.is-open{color:#F4F1FA;border-bottom-color:#F4F1FA}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A flat Panel block for one thing on a page.",
+      "html": "<section class=\"ds-card\"><h3>Conflicts</h3><p>Two configs replace the same asset; the one higher in the list wins.</p></section>",
+      "css": ".ds-card{background:#17121F;padding:18px 24px;border-radius:0}.ds-card h3{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-weight:700;font-size:20px;letter-spacing:.04em;color:#F4F1FA;margin:0 0 8px}.ds-card p{font-family:Barlow,sans-serif;font-size:15px;color:#B9B2C6;margin:0}"
+    },
+    {
+      "name": "Scorebug",
+      "kind": "custom",
+      "refersTo": "scorebug-segment",
+      "description": "What is live on the client: keyed segments with marks, the last one cut.",
+      "html": "<div class=\"ds-bug\"><span class=\"ds-bug-lead\">Your client</span><span class=\"ds-bug-seg\"><em>Roblox</em><i class=\"ring\"></i>Closed</span><span class=\"ds-bug-seg\"><em>Sky</em><i class=\"lime\"></i>Visc's Aurora<small>Applied</small></span><span class=\"ds-bug-seg last\"><em>Configs</em><b>1</b>On</span></div>",
+      "css": ".ds-bug{display:flex;gap:2px;background:#0E0B14;padding:8px}.ds-bug>span{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;height:44px;display:flex;align-items:center;gap:10px;padding:0 18px;font-weight:700;font-size:19px;letter-spacing:.03em;color:#F4F1FA}.ds-bug>.ds-bug-lead{background:#2A1250;color:#D9C9F7;font-size:14px;letter-spacing:.14em}.ds-bug-seg{background:#17121F}.ds-bug-seg:hover{background:#34284A}.ds-bug-seg.last{padding-right:40px;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}.ds-bug-seg em{font-style:normal;font-weight:600;font-size:13px;letter-spacing:.12em;color:#968DA8}.ds-bug-seg i.ring{width:5px;height:5px;border:2px solid #968DA8;border-radius:50%}.ds-bug-seg i.lime{width:10px;height:10px;background:#C6F432}.ds-bug-seg b{background:#C6F432;color:#0E0B14;font-weight:800;font-size:22px;width:30px;height:32px;display:flex;align-items:center;justify-content:center}.ds-bug-seg small{font-size:13px;letter-spacing:.12em;color:#C6F432}"
+    },
+    {
+      "name": "Pack Row",
+      "kind": "custom",
+      "refersTo": "pick-cell",
+      "description": "A lower third: PICK cell, name, tag, prose, change chips, action; the lime ON AIR band when applied.",
+      "html": "<div class=\"ds-pack\"><div class=\"ds-onair\"><b>On air</b>Applied to your client</div><div class=\"ds-pack-row\"><div class=\"ds-pick on\"><small>Pick</small>01</div><div class=\"ds-pack-body\"><h4>Determination <span class=\"ds-tag\">Rivals</span></h4><p>Undertale and Deltarune: sounds, music, the font and the logo.</p><span class=\"ds-chg\">Sounds</span><span class=\"ds-chg\">Music</span></div></div></div>",
+      "css": ".ds-pack{background:#0E0B14;padding:8px}.ds-onair{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;display:inline-flex;gap:14px;align-items:center;height:26px;padding:0 34px 0 14px;background:#C6F432;color:#0E0B14;font-weight:600;font-size:13px;letter-spacing:.1em;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 100%,0 100%)}.ds-onair b{font-weight:800;font-size:15px;letter-spacing:.16em}.ds-pack-row{display:flex;background:#17121F}.ds-pick{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;width:72px;flex:none;background:#2A1250;color:#F4F1FA;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:30px}.ds-pick small{font-weight:600;font-size:11px;color:#D9C9F7}.ds-pick.on{background:#C6F432;color:#0E0B14}.ds-pick.on small{color:#0E0B14}.ds-pack-body{padding:14px 24px 16px}.ds-pack-body h4{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-weight:700;font-size:26px;letter-spacing:.02em;color:#F4F1FA;margin:0;display:flex;gap:12px;align-items:center}.ds-tag{background:#2A1250;color:#D9C9F7;font-size:12px;letter-spacing:.14em;padding:4px 7px}.ds-pack-body p{font-family:Barlow,sans-serif;font-size:15px;color:#B9B2C6;margin:4px 0 9px}.ds-chg{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;display:inline-block;margin-right:6px;background:#0E0B14;color:#B9B2C6;font-weight:600;font-size:13px;letter-spacing:.08em;padding:4px 8px}"
+    },
+    {
+      "name": "Switch",
+      "kind": "input",
+      "refersTo": "switch",
+      "description": "A flat bar with a square knob; lime when on.",
+      "html": "<button class=\"ds-switch\" aria-pressed=\"false\" aria-label=\"Off\"></button> <button class=\"ds-switch on\" aria-pressed=\"true\" aria-label=\"On\"></button>",
+      "css": ".ds-switch{position:relative;width:40px;height:20px;background:#261D35;border:0;border-radius:0;cursor:pointer;transition:background .15s}.ds-switch::after{content:'';position:absolute;top:4px;left:4px;width:12px;height:12px;background:#968DA8;transition:left .15s,background .15s}.ds-switch.on{background:#C6F432}.ds-switch.on::after{left:24px;background:#0E0B14}.ds-switch:hover,.ds-switch:focus-visible{outline:1px solid #F4F1FA}@media (prefers-reduced-motion:reduce){.ds-switch,.ds-switch::after{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Broadcast Scorebug",
+    "overview": "rbxcache is drawn like a match broadcast's graphics package. What is live on the player's client sits in a scorebug across the top of every page; packs are lower-third rows with a numbered PICK cell; a pick that goes on air gets a lime band. The colour is flat broadcast colour: pirxcy's deep purple for the rail and tags, a near-black violet ground, solid panels one step up, and white condensed capitals for everything that names, labels, counts or acts.\n\nDensity is that of a working tool, not a landing page. Pages sit in a column up to 1040px wide, 40px from the rail; hierarchy comes from type scale and weight, not from boxes, colour or shadow. Every control state is its own mark: flat at rest, lighter with a white outline under the pointer, inverted while pressed, ringed when focused, faded when disabled.\n\nMotion is a handful of short fades plus two broadcast moments, the scorebug flash and the ON AIR wipe. All of it drops out when Windows has animation effects off or the app's own animations are off.",
+    "keyCharacteristics": [
+      "Flat colour only: no gradients, glow or rounded corners anywhere in the window.",
+      "Barlow Condensed capitals, letterspaced, for names, labels, numbers and buttons; Barlow for prose.",
+      "Lime means on air, and nothing else is lime.",
+      "One cut corner, used on the scorebug's last segment and the ON AIR band only.",
+      "The lowercase \"pirxcy\" wordmark in Manrope ExtraBold, on the rail, the splash and the Info page."
+    ],
+    "rules": [
+      {
+        "name": "The On-Air Rule",
+        "body": "Lime marks something that is on air, applied or switched on. A lime element that is not live is a lie on the scorebug.",
+        "section": "colors"
+      },
+      {
+        "name": "The One-Meaning Signal Rule",
+        "body": "Red is only for Roblox running, coral for errors and destructive actions, amber for caution. No signal colour stands in for another or decorates.",
+        "section": "colors"
+      },
+      {
+        "name": "The Contrast Floor Rule",
+        "body": "Every ink reads at 4.5:1 or better on every ground it sits on, and the unit test in theme.rs checks it. A new ink or ground joins that test.",
+        "section": "colors"
+      },
+      {
+        "name": "The Caps Voice Rule",
+        "body": "Anything that names, labels, counts or acts is Barlow Condensed in capitals with positive tracking (about 0.05em for names, 0.12em for small labels). Sentences are Barlow in sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Wordmark Rule",
+        "body": "Manrope ExtraBold sets the lowercase \"pirxcy\" wordmark and the app icon's letter, and no other text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Counts and scores use the tabular digits frozen into the bundled Barlow files, so live numbers do not jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "Nothing on the page casts a shadow or glows. Shadows belong to floating layers.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Cut Rule",
+        "body": "The cut corner belongs to the scorebug and the ON AIR band. Other surfaces stay rectangular.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep every surface flat and square: solid fills, 0px corners, no gradients.",
+      "**Do** give each control state its own mark: flat at rest, lighter with a white outline under the pointer, inverted while pressed, a 2px violet ring when focused, faded to 30% when disabled.",
+      "**Do** set names, labels, counts and actions in Barlow Condensed capitals with positive tracking, and prose in Barlow.",
+      "**Do** keep motion short (150-300ms, ease-out), and drop every fade, flash and wipe when reduced motion or the app's animation setting is off.",
+      "**Do** add any new ink or ground to the contrast test in theme.rs (4.5:1 minimum).",
+      "**Do** use the kind hues only to say what type a file is."
+    ],
+    "donts": [
+      "**Don't** use lime for anything that is not on air, applied or on.",
+      "**Don't** use red (#FF3B47) for errors; errors and destructive actions use coral, and red means Roblox is running.",
+      "**Don't** round corners, add gradients, or make anything on the page glow or cast a shadow.",
+      "**Don't** use the cut corner outside the scorebug and the ON AIR band.",
+      "**Don't** set any text but the \"pirxcy\" wordmark in Manrope."
+    ]
+  }
+}

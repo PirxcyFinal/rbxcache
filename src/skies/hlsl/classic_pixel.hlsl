@@ -28,6 +28,7 @@ float3 Effect(float3 rgb, SkyIn i, float3 n)
 {
     @EFFECT@
 }
+@AROUND@
 
 // 1 on the skybox, 0 on anything else these shaders draw. The same shaders put the sun and
 // the moon up, as squares added over the sky, and an effect drawn on those would show as a

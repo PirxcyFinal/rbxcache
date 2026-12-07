@@ -21,6 +21,7 @@ float3 Effect(float3 rgb, SkyIn i, float3 n)
 {
     @EFFECT@
 }
+@AROUND@
 
 float4 main(SkyIn i) : SV_Target
 {

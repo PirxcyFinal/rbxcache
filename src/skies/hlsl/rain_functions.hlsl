@@ -55,13 +55,14 @@ float Pace(float clock)
 // somewhere else. A streak is faint at the top and brightest at its lower end, so it reads as
 // a falling drop whichever way the clock runs. Streaks sit apart in wide cells.
 //   u       the screen in units of its height (x already scaled by the aspect ratio)
+//   aspect  the screen's width over its height, where u.x wraps round on the view sphere
 //   cols    cells across one screen height; fewer means wider gaps between streaks
 //   rows    cells down one screen height
 //   rate    showings per run of the clock
 //   streak  a streak's length as a share of its cell
 //   thin    a streak's half width in screen pixels
 //   chance  share of showings that hold a streak
-float RainSheet(float2 u, float clock, float sheet, float cols, float rows, float slant, float rate, float streak, float thin, float chance)
+float RainSheet(float2 u, float aspect, float clock, float sheet, float cols, float rows, float slant, float rate, float streak, float thin, float chance)
 {
     float2 q = float2(u.x + (u.y * slant), u.y);
     float px = q.x * cols;
@@ -70,8 +71,12 @@ float RainSheet(float2 u, float clock, float sheet, float cols, float rows, floa
     float py = q.y * rows;
     float3 id = float3(column, floor(py), sheet * 91.0);
     float along = frac(py);
-    // How much of a lane one screen pixel covers, so a streak's width is set in pixels.
-    float pixel = max(abs(ddx(px)), 0.00001);
+    // How much of a lane one screen pixel covers, so a streak's width is set in pixels. Taken
+    // modulo a whole turn of u.x, so where the view sphere's bearing wraps round it is not a
+    // jump of the whole sheet (on the screen it never comes near that).
+    float period = cols * aspect;
+    float d = ddx(px);
+    float pixel = max(abs(d - (round(d / period) * period)), 0.00001);
     // Neighbouring patches run at quite different speeds, so the whole sky never turns together.
     float speed = 0.5 + (1.0 * Hash3(id));
     float phase = Hash3(id + 0.37);
@@ -112,19 +117,46 @@ float RainSheet(float2 u, float clock, float sheet, float cols, float rows, floa
     return total * 0.45 * (0.75 / (1.0 - edge));
 }
 
-// Rain over the whole view, 0 to 1. Three sheets of fine streaks a pixel or two wide, leaning
-// with the wind: nearer ones are longer, wider and change more slowly, far ones are shorter,
-// finer and change a little faster. Rain and Storm both draw these sheets; SOFT is what differs.
-//   screen  the pixel's place on screen, 0 to 1 across and down
-//   aspect  the screen's width over its height
+// Three sheets of fine streaks a pixel or two wide, leaning with the wind: nearer ones are
+// longer, wider and change more slowly, far ones are shorter, finer and change a little faster.
+// Rain and Storm both draw these sheets; SOFT is what differs.
+//   u       the pixel's place in units of a screen height, down being +y
+//   period  how far u.x runs for a whole turn round the view sphere
+float RainSheets(float2 u, float period, float clock)
+{
+    float rain = 0.0;
+    rain += RainSheet(u, period, clock, 0.0, 18.0, 5.0, SLANT, SPEED * 3.2, 0.34, 1.4, 0.50) * 1.20;
+    rain += RainSheet(u, period, clock, 1.0, 28.0, 7.0, SLANT, SPEED * 4.8, 0.30, 1.1, 0.45) * 0.90;
+    rain += RainSheet(u, period, clock, 2.0, 40.0, 9.0, SLANT, SPEED * 7.2, 0.26, 0.9, 0.40) * 0.65;
+    return rain;
+}
+
+// Rain, 0 to 1, laid over `screen` (0 to 1 across and down) whose width over its height is
+// `aspect`. Neo Tokyo passes its bearing and elevation as `screen`.
 float Downpour(float2 screen, float aspect, float clock)
 {
-    float2 u = float2(screen.x * aspect, screen.y);
-    float rain = 0.0;
-    rain += RainSheet(u, clock, 0.0, 18.0, 5.0, SLANT, SPEED * 3.2, 0.34, 1.4, 0.50) * 1.20;
-    rain += RainSheet(u, clock, 1.0, 28.0, 7.0, SLANT, SPEED * 4.8, 0.30, 1.1, 0.45) * 0.90;
-    rain += RainSheet(u, clock, 2.0, 40.0, 9.0, SLANT, SPEED * 7.2, 0.26, 0.9, 0.40) * 0.65;
+    float rain = RainSheets(float2(screen.x * aspect, screen.y), aspect, clock);
     // Only the very edge eases off, so there is no band where the rain stops.
     rain *= smoothstep(0.0, 0.05, screen.y) * (1.0 - smoothstep(0.92, 1.0, screen.y));
+    return 1.0 - exp(-rain * RAIN);
+}
+
+// How many screen heights of rain go round the horizon. One is 72 degrees, about Roblox's field of
+// view, so the streaks are as close as they were on the screen; a whole number, so the sheets meet
+// behind the camera without a seam.
+#define SKY_ROUND 5.0
+
+// Where a direction falls on the view sphere, in screen heights: x round the horizon, y down from
+// the zenith. Rain and snow drawn here stay where they are in the world as the camera turns.
+float2 SkyPlace(float3 n)
+{
+    return float2(atan2(n.z, n.x), -asin(clamp(n.y, -1.0, 1.0))) * (SKY_ROUND / 6.2831853);
+}
+
+// Rain, 0 to 1, fixed in the world rather than on the screen. Looking steeply up or down, where
+// the sheets' columns crowd together, it thins out.
+float SkyRain(float3 n, float clock)
+{
+    float rain = RainSheets(SkyPlace(n), SKY_ROUND, clock) * (1.0 - smoothstep(0.6, 0.9, abs(n.y)));
     return 1.0 - exp(-rain * RAIN);
 }

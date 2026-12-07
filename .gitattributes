@@ -1,0 +1,2 @@
+# Sources are built into the app (shaders, guides), so every checkout gets the same line endings.
+* text=auto eol=lf

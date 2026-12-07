@@ -99,7 +99,7 @@
     // catch the light, so they stay a little brighter than the sky behind them.
     float phi = u * TAU;
     float3 petal_light = float3(1.00, 0.96, 0.97) * min(LEVEL * 1.45, 1.0);
-    float3 petal_deep = float3(0.98, 0.80, 0.87) * min(LEVEL * 1.45, 1.0);
+    float3 petal_deep = PETAL_COLOUR * min(LEVEL * 1.45, 1.0);
     float2 p1 = PetalSky(phi, e, footprint, clock, 0.0, 0.20, 0.07 * GLIDE, SPEED * 0.9, 0.0135);
     float2 p2 = PetalSky(phi, e, footprint, clock, 1.0, 0.12, 0.05 * GLIDE, SPEED * 1.1, 0.0088);
     float2 p3 = PetalSky(phi, e, footprint, clock, 2.0, 0.076, 0.033 * GLIDE, SPEED * 1.3, 0.0056);

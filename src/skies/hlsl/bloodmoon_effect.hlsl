@@ -33,7 +33,7 @@
     float face = Fill(angle - radius, pixel) * step(0.0, dot(n, moon));
     float seas = smoothstep(0.45, 0.75, Noise2((m * 2.2) + 3.0)) * 0.35 + (smoothstep(0.55, 0.8, Noise2((m * 6.0) + 9.0)) * 0.15);
     float limb = sqrt(saturate(1.0 - dot(m, m)));
-    float3 disc = lerp(float3(0.95, 0.30, 0.12), float3(0.55, 0.08, 0.05), seas) * (0.55 + (0.45 * limb));
+    float3 disc = lerp(MOON_COLOUR, float3(0.55, 0.08, 0.05), seas) * (0.55 + (0.45 * limb));
     sky += float3(0.70, 0.10, 0.05) * 0.45 * exp(-max(angle - radius, 0.0) / 0.10);
     sky += float3(0.50, 0.05, 0.03) * 0.20 * exp(-max(angle - radius, 0.0) / 0.35);
     sky = lerp(sky, disc, face);

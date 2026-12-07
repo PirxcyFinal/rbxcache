@@ -31,7 +31,7 @@
             + (0.14 * sin((TAU * 61.0 * u) + b.w + (way * 1.30 * swing.x)));
         float bright = 0.45 + (0.55 * (0.5 + (0.5 * sin((TAU * 2.0 * u) + (b.x * 1.7) + (way * 0.45 * swing.x)))));
         float rise = saturate(above / (shape.z * 2.2));
-        light += body * (0.55 + (0.45 * rays)) * bright * shape.w * lerp(float3(0.12, 1.00, 0.45), float3(0.55, 0.22, 0.95), rise);
+        light += body * (0.55 + (0.45 * rays)) * bright * shape.w * lerp(LOW_COLOUR, HIGH_COLOUR, rise);
     }
     light *= saturate((1.0 - e) / 0.12) * step(0.0, n.y);
     // Nothing brightens or dims the whole aurora at once. A ripple that did, timed off the

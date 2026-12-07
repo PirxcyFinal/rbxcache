@@ -17,7 +17,7 @@
         // The sun's disc, a little deeper in colour toward its rim.
         float angle = acos(clamp(dot(n, sun), -1.0, 1.0));
         float disc = Fill(angle - 0.022, pixel);
-        sky = lerp(sky, float3(1.0, 0.90, 0.68) * (1.15 + (0.25 * saturate(1.0 - (angle / 0.022)))), disc * SUN);
+        sky = lerp(sky, SUN_COLOUR * (1.15 + (0.25 * saturate(1.0 - (angle / 0.022)))), disc * SUN);
         // A deck of soft cloud, lit from beneath by the low sun: gold and pink toward it, lilac
         // away from it, darker on top. It drifts a little to and fro with the clock.
         float2 deck = ((n.xz / (n.y + 0.12)) * 0.8) + float2(0.06 * sin(sway * 0.5), 0.0);

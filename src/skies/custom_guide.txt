@@ -1,0 +1,172 @@
+I want to make a custom sky for rbxcache, and I would like you to make it with me. Everything
+you need to know about rbxcache skies is below.
+
+THE END RESULT MUST BE ONE .PIRXCY FILE. rbxcache only takes a sky as a .pirxcy file: loose
+.hlsl or .json files, or a .zip, cannot be added to it. Everything below leads to that one file.
+
+Please work like this:
+
+1. First ask me these, and wait for my answers before writing any code:
+   - What the sky should look like: the scene, its colours, the time of day, and what moves in it.
+   - The sky's name (up to 60 characters).
+   - My name or handle, to put as its author (for example @pirxcy).
+   - Whether I have a picture for its icon. A screenshot of the sky in game can be added later.
+   - What I would like to be able to change before applying it, such as the colours of its main
+     parts, how fast it moves or how much of something there is. These become its settings.
+   Ask about anything else that is unclear, too.
+2. Then write the files: info.json (with the settings, section 5), effect.hlsl, and any helper
+   .hlsl files the effect needs. Put each in its own code block with its file name above it.
+   Keep to the rules below, so it compiles the first time.
+3. Finish with the .pirxcy file. If you can make files for me to download, give me the finished
+   .pirxcy itself (a zip of the files, named after the sky, ending in .pirxcy). If you cannot,
+   say so plainly and take me through packing the files into a .pirxcy step by step (section 8).
+   Either way, end by reminding me that the file must end in .pirxcy, not .zip or .pirxcy.zip.
+4. If I come back with a compiler error from rbxcache, fix the file it names and give me that
+   whole file again.
+
+
+ABOUT RBXCACHE SKIES
+
+rbxcache is a Windows app that puts animated skies into Roblox. It rewrites the sky shaders in
+Roblox's Direct3D 11 shader pack, so the sky is drawn by HLSL code. A sky anyone can make is a
+.pirxcy file: opening one offers the sky to rbxcache's Skies tab, and applying it there compiles
+the HLSL into every Roblox client on the PC (Roblox is closed while that happens).
+
+
+1. THE .PIRXCY FILE
+
+This file is the end result: it is the only form in which rbxcache takes a sky, and it is what
+gets shared with other people. A .pirxcy is an ordinary .zip archive with its extension changed
+to .pirxcy. Its files sit at the top of the archive, not inside a folder:
+
+    info.json      what the sky is called, who made it, and which files it has
+    effect.hlsl    the sky itself
+    helpers.hlsl   optional: functions and constants the effect calls (any number of these)
+    icon.png       optional: the picture on the sky's pick (PNG or JPEG)
+
+The whole file can be at most 32 MB.
+
+
+2. INFO.JSON
+
+{
+  "type": "sky",
+  "name": "Rainbow Sky V1",
+  "author": "@yourname",
+  "included_files": ["helpers.hlsl", "effect.hlsl", "icon.png"],
+  "icon": "icon.png",
+  "effect": "effect.hlsl",
+  "settings": [
+    {"name": "SKY_TOP", "label": "Sky overhead", "colour": [0.10, 0.14, 0.36]},
+    {"name": "SKY_HORIZON", "label": "Sky at the horizon", "colour": [0.85, 0.48, 0.42]},
+    {"name": "BANDS", "label": "Colour bands", "default": 0.25, "min": 0.0, "max": 1.0}
+  ]
+}
+
+type            Always "sky".
+name            The sky's name, up to 60 characters, with at least one letter or digit.
+                Adding a sky with the same name as one already added replaces that one.
+author          Who made it, shown on the sky's pick.
+included_files  Every file in the archive besides info.json. Every .hlsl listed other than the
+                effect is a helper; helpers are joined, in this order, ahead of the effect.
+icon            Optional. One of the included files: the picture for the sky's pick. Leave it
+                out, and out of included_files, when there is no picture.
+effect          Optional. The .hlsl holding the effect; effect.hlsl if left out.
+settings        Optional. What the player can change before applying the sky (section 5).
+
+It must be valid JSON: double quotes, and no comma after the last field.
+
+
+3. EFFECT.HLSL: THE SKY
+
+HLSL for Shader Model 5 (compiled as ps_5_0 by Windows' d3dcompiler), saved as plain UTF-8 text.
+It is not a whole shader. It is the body of this function, which rbxcache writes round it:
+
+    float3 Effect(float3 rgb, SkyIn i, float3 n)
+    {
+        // effect.hlsl goes here
+    }
+
+so it is a list of statements that ends by returning the colour to show. What it can use:
+
+rgb                       float3: the sky Roblox would show at this pixel, a colour from 0 to 1.
+n                         float3: the direction this pixel looks in, length 1. n.y is up; n.y
+                          below 0 is under the horizon. atan2(n.z, n.x) goes round the horizon.
+TIME                      float: Roblox's clock. It runs from 0 up to 1 and back down to 0, over
+                          and over, so anything that moves goes forward and then back. Ease it
+                          through the turns (smoothstep(0.0, 1.0, TIME)) or it jerks.
+ENV                       1 while the sky is drawn for reflections, else 0. Reflections should be
+                          cheap and still: put costly or moving parts between #if !ENV and #endif.
+i.position.xy * G[50].xy  float2: where the pixel is on the screen, from 0 to 1.
+-G[16].xyz                the direction toward the sun (it can be zero, so check its length).
+G[15].xyz                 the sun's colour.
+
+The value returned is the colour shown at that pixel, a float3 from 0 to 1. Return on every path.
+
+
+4. HELPER .HLSL FILES
+
+Functions and static const tables the effect calls, written as ordinary top-level HLSL. HLSL has
+no functions inside functions, so every function goes in a helper, not in effect.hlsl. Helpers
+can use TIME, ENV and G too.
+
+
+5. SETTINGS
+
+Each setting in info.json shows in the sky's setup window in rbxcache, where the player changes
+it before applying the sky; rbxcache then writes it into the HLSL as a #define of its name,
+before every other file. A number is a slider; a colour is a colour picker.
+
+    {"name": "SPEED", "label": "Speed", "default": 1.0, "min": 0.1, "max": 3.0}
+        a number: #define SPEED 1.0 (or what the player set). default must lie from min to max.
+    {"name": "CLOUD", "label": "Cloud", "colour": [0.80, 0.82, 0.90]}
+        a colour: #define CLOUD float3(0.80, 0.82, 0.90). Red, green and blue, each 0 to 1.
+
+name    Capital letters, digits and _, starting with a letter, at most 32 characters, each name
+        used once. Not one of the names in section 6.
+label   What the setup window calls it, at most 40 characters.
+
+At most 24 settings. Offer the ones worth changing (the colours of the main parts, speed,
+amount) and use each name in the HLSL where that value would go.
+
+
+6. RULES
+
+- Everything comes from maths: a sky cannot load textures, pictures or other files, and
+  #include does not work.
+- These names are already taken; do not declare or #define them again: Effect, main, SkyIn, G,
+  P, CB0, CB1, DiffuseMapTexture, DiffuseMapSampler, TIME, RGBE, LINEAR, ENV, VCOLOR,
+  HAS_EFFECT, sqr3, SkyboxFace.
+- It runs for every pixel of sky on every frame: keep loops short with fixed counts, and keep it
+  light, or the game's frame rate drops.
+- Direct3D allows a shader at most 4096 entries of constant tables in all.
+- A mistake shows as the compiler's error message when the sky is applied, and Roblox is left
+  as it was.
+
+
+7. THE ICON
+
+A screenshot of the sky in game works best: apply the sky, join a game, look up, and take a
+screenshot (Windows + Shift + S). PNG or JPEG. The pick is 16:9, so 1280 by 720 fits exactly;
+any other shape is cropped from the middle. The icon is optional.
+
+
+8. PACKING AND OPENING IT
+
+The goal of this section is one file, such as "Rainbow Sky V1.pirxcy".
+
+1. Put info.json and the files it lists in one folder.
+2. Select those files (not the folder), right-click and choose Compress to ZIP file.
+3. Turn on file extensions in File Explorer (View, Show, File name extensions), then rename the
+   .zip so it ends in .pirxcy. Check it does not end in .pirxcy.zip: with extensions hidden,
+   Windows keeps .zip on the end, and rbxcache will not open it.
+4. Double-click the .pirxcy. rbxcache opens, or comes forward if it is already open, and asks
+   whether to add the sky. Added, it shows under Your skies on the Skies tab. Click it there to
+   apply it; that closes Roblox if it is open.
+
+That .pirxcy is also what you send to friends: opening it adds the sky for them too.
+
+
+9. AN EXAMPLE EFFECT.HLSL (WITH THE SETTINGS FROM THE INFO.JSON ABOVE)
+
+@STARTER@

@@ -1,3 +1,6 @@
 target/
 HANDOFF.md
 skies/__pycache__/
+# Local only: agent notes and development tools
+.bb/
+dev/

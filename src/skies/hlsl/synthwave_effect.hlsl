@@ -35,7 +35,7 @@
         float radius = 0.22 * SIZE;
         float r = length(s);
         float across = saturate(0.5 - (s.y / (2.0 * radius)));
-        float3 disc = lerp(float3(1.00, 0.88, 0.25), float3(1.00, 0.22, 0.55), across);
+        float3 disc = lerp(SUN_TOP, SUN_BOTTOM, across);
         float band = frac(((s.y / radius) * 5.0) + (0.25 * sin(sway * 0.5)));
         float gap = (s.y < radius * 0.1) ? step(band, lerp(0.05, 0.45, across)) : 0.0;
         float cover = Fill(r - radius, pixel) * (1.0 - gap);
@@ -72,7 +72,7 @@
         // Bands of light a few lines apart, so many show at once and the floor as a whole stays
         // as bright.
         float pulse = 0.75 + (0.25 * sin((length(floor_at) * 0.8) - (sway * 1.5)));
-        float3 neon = lerp(float3(1.00, 0.20, 0.70), float3(0.20, 0.70, 1.00), saturate(-n.y * 3.0));
+        float3 neon = lerp(GRID_FAR, GRID_NEAR, saturate(-n.y * 3.0));
         sky = float3(0.03, 0.01, 0.06) + (neon * line_ * pulse * 1.25);
         // The sun's light along the floor, and the horizon's pink haze.
         sky += float3(1.0, 0.30, 0.55) * 0.35 * exp(e / 0.06) * exp(-(turn * turn) / 0.3);

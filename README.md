@@ -80,24 +80,167 @@ cached asset.
 
 The Skies tab replaces the sky in every game with an animated one, by
 rewriting the sky shaders in Roblox's shader pack. It covers stock Roblox,
-Voidstrap, Bloxstrap and Fishstrap, and games that use an Atmosphere as well
-as those that draw the classic sky, such as Rivals.
+Voidstrap, Bloxstrap, Fishstrap and Froststrap, and games that use an
+Atmosphere as well as those that draw the classic sky, such as Rivals. Each
+Roblox version gets a sky built from its own shaders; when an install's
+`shaders` folder is missing, or a launcher has carried an older version's
+pack into it, Roblox's own pack for that version is downloaded from Roblox's
+servers and the folder is made.
 
 | Best looking | Work in progress |
 | --- | --- |
 | Neo Tokyo (pirxcy's recommended) | Rain, Snow, Storm |
+| Shader Pack | |
 | Aurora | Sakura |
+| Visc's Aurora | |
 | Synthwave | Shooting Stars |
 | Blood Moon | Lantern Festival, Sunset Ocean |
+| | Fireworks, Winter Night, Solar Eclipse |
+| | Volcano, Hot Air Balloons, Autumn |
+| | Rainbow, Ringed Planet, Motivation |
 
-![Every sky in rbxcache 1.2.0, labelled](docs/skies.jpg)
+Motivation writes about two hundred short lines across a sunrise sky, a
+different one in each of six places round the horizon, and a new set every
+64 studs you move, so a match runs through many of them.
+
+![Every sky in rbxcache 2.0.0, labelled](docs/skies.jpg)
 
 A GIF of your own can be used as the sky too. Applying a sky closes Roblox
 if it is open; start it again and join a game with a visible sky. Turn off
 puts Roblox's own shaders back. Skies are experimental: they add shader work
 to every frame, work best on NVIDIA GPUs and can lower the frame rate. The
-first time a sky is applied its shaders are compiled, which takes up to about
-a minute and a half for Neo Tokyo; after that it is kept and applies at once.
+first time a sky is applied its shaders are compiled, which takes two or
+three minutes for Neo Tokyo; after that it is kept and applies at once, even
+after a Roblox update.
+
+Clicking a sky opens its settings before it is applied, with a live preview
+of the sky drawn on your graphics card as you change them (the sky alone, without
+a game's light or the look; a big sky's first preview takes a minute or two to
+build). The settings are how much rain, snow
+or cloud, speed, wind, brightness, and the colours of parts of it, such as the
+rain, the aurora's curtains or Synthwave's sun and grid (Visc's Aurora keeps
+Visc's own colours). They are kept for the next time, and Reset puts the sky's
+own back. Settings not used before compile the sky again. Rain, snow and the
+storm are fixed in the world, so turning the camera sweeps past them rather
+than dragging them along.
+
+Night and day skies can follow the game's sun: set When it shows to At night
+only (or In the day only), and the sky fades out at sunrise (or sunset), leaving
+the game's own sky in its place. Night skies also have a Moon and Real stars:
+the moon shows tonight's real phase (worked out when the sky is applied, to the
+nearest eighth), and the stars are the real bright stars in their constellations,
+Orion, the Plough, Cassiopeia and the Summer Triangle among them, over a faint
+field of others. Aurora, Shooting Stars, the Lantern Festival and Fireworks show
+the moon unless it is turned down; the others start with both off. A sky with all
+of this off is built exactly as before.
+
+#### The look
+
+Below the skies, Look changes the whole picture rather than the sky, in every
+game: the tone curve (Filmic, AgX, AgX Punchy or ACES in place of Roblox's), a
+colour grade, sharpening, lens fringe, film grain, how much of the game's own
+bloom, sun rays, blur and colour correction is kept, softer shadows, deeper
+ambient occlusion, thinner fog, glossier surfaces and stronger reflections, a
+wet look as after rain, fog that takes the sky's colours,
+the sun's glare taken out of reflections, calmer terrain and grass colours, and
+livelier water. Set up the look opens its settings, and Realistic fills in a
+starting point. It goes on with whatever sky is on, or with none, in the same
+shader pack, so applying it closes Roblox as a sky does. Turn the look off puts
+the game's own picture back and leaves the sky; `rbxcache sky off --no-look`
+takes both off.
+
+The look's settings were worked out in
+[SpawnTrap](https://github.com/Spawnorix/SpawnTrap), which took rbxcache's sky
+code further. rbxcache puts them in differently. Roblox's final screen passes
+each come in several versions, and the extra ones draw Highlight outlines, a
+game's colour-grading table and Roblox's own screen watermark; a pass written
+again from scratch drops all three. So only the stretches of Roblox's own code
+that a setting changes are replaced, and the rest of each pass is kept. Before
+anything is replaced, a pass is held against what this build expects of it,
+instruction for instruction, and every changed shader is tried on Direct3D. A
+setting Roblox's shaders no longer fit (after an update, say) is left out and
+named on the Skies page, and the others still go in.
+
+With Match the look to the sky on (it is, unless you switch it off), each sky
+brings a look that suits it, under your own settings: Blood Moon and Volcano a red
+cast, Neo Tokyo and Synthwave cyan and magenta with sky-coloured fog, Rain and the
+storm wet streets, Snow and Winter Night a frosty grade. The storm's lightning also
+lights up the whole picture for a moment when it strikes.
+
+Gloss and reflections need Future lighting and ambient occlusion needs high
+graphics, so some games show no change. The look is experimental and has not
+been seen in game yet.
+
+#### Picture skies
+
+Picture skies, also on the Skies tab, put six still pictures (one for each
+side) in place of Roblox's own sky, in games that have no sky of their own.
+Add picture skies asks for a folder of six pictures named after their sides
+(back, down, front, left, right and up, or Roblox's names such as `SkyboxBk`),
+or a folder of such folders. Clicking one writes it into every Roblox client,
+in the same format as Roblox's own sky pictures, keeping Roblox's (and any a
+launcher's mods folder had of yours) to put back. Roblox is not closed: the
+sky shows the next time it starts. Use Roblox's own sky puts them back. An
+animated sky still draws over a picture sky where it draws.
+
+Rivals brings skies of its own. Put it in Rivals too adds a config, "Picture
+sky in Rivals", that puts the picture over every Rivals sky in the cache; switch
+it off on the Configs page to put Rivals' own back. It cannot be used while
+Remove Rivals skyboxes is on. The idea comes from SpawnTrap.
+
+#### Making your own sky (.pirxcy)
+
+Make a sky, under Your skies on the Skies tab, shows a prompt to copy into an
+AI chat. It explains the `.pirxcy` file and a sky's files, and has the AI ask
+you for the sky's name, your name, what the sky should look like and whether
+you have a picture, then write the files. A sky is the body of an HLSL
+function rbxcache wraps round it, `float3 Effect(float3 rgb, SkyIn i, float3
+n)`: it is handed the colour Roblox would draw and the direction the pixel
+looks in, and returns the colour to show.
+
+A `.pirxcy` is a zip archive with its name changed. At its top is an
+`info.json`:
+
+```json
+{
+  "type": "sky",
+  "name": "Rainbow Sky V1",
+  "author": "@pirxcy",
+  "included_files": ["noise.hlsl", "effect.hlsl", "icon.png"],
+  "icon": "icon.png",
+  "effect": "effect.hlsl"
+}
+```
+
+A sky can offer settings, which show in its setup window like the built-in
+skies' and reach its HLSL as `#define`s of their names:
+
+```json
+"settings": [
+  {"name": "SPEED", "label": "Speed", "default": 1.0, "min": 0.1, "max": 3.0},
+  {"name": "CLOUD", "label": "Cloud", "colour": [0.80, 0.82, 0.90]}
+]
+```
+
+`effect` names the `.hlsl` holding the effect (`effect.hlsl` if left out);
+any other `.hlsl` listed is a helper, put before it in the order listed.
+`icon` is a PNG or JPEG for the sky's pick, shown at 16:9. To make one by
+hand, select `info.json` and the files it lists (not their folder), compress
+them to a ZIP file and rename it to `.pirxcy`.
+
+A sky is added only by opening its `.pirxcy`. Each time rbxcache starts, it
+makes `.pirxcy` files open with itself, for your user only:
+
+| Platform | How |
+| --- | --- |
+| Windows | three keys under `HKEY_CURRENT_USER\Software\Classes` |
+| Linux | a MIME type and a hidden desktop entry under `~/.local/share` |
+| macOS | a small app, `~/Applications/rbxcache opener.app`, that passes each file on (macOS hands an opened file only to an app) |
+
+Double-clicking one then opens rbxcache, or brings the window that is already
+open forward, and asks whether to add the sky, showing its picture, its name
+and who made it. Added, it shows under Your skies. Right-click a sky there to
+remove it. The Linux and macOS ways have not been tried on a real machine yet.
 
 ### No 3D model swapping or downloading
 
@@ -147,11 +290,15 @@ GTK 3 development packages on Linux (`libasound2-dev libgtk-3-dev`).
 
 ## Using it
 
-Run `rbxcache` with no arguments to open the window. The sidebar has two
-halves. Browse lists what is in the cache, with a row of tabs for everything,
-for what Roblox has just written (Live), and for each kind of asset. Manage
-holds Configs, Packs, a Guide and Info. In a list, select a row to see its
-details and preview on the right; right-click a row for the entry menu.
+Run `rbxcache` with no arguments to open the window; it opens on Packs. The
+rail on the left lists Packs, Skies and Configs first, then the cache tools
+(Browse cache, with a tab for each kind of asset, Live for what Roblox has just
+written, IDs and Lab), with Account, Guide and Info at its foot. The scorebug
+across the top shows what is on your client: whether Roblox is running, the
+sky, how many configs are on and whether the cache is watched; the sky and
+configs open their pages and watching switches on and off. In a list, select a
+row to see its details and preview on the right; right-click a row for the
+entry menu.
 
 Only one window runs at a time for each user of the computer. Starting
 rbxcache again brings up the one that is already running, from the tray if
@@ -242,19 +389,23 @@ the packs Roblox downloads later, a replacement by hand does not.
 
 ### Packs
 
-The Packs tab lists known packs. The list is [`packs.json`](packs.json) in
-this repository, fetched when the app starts; the copy built into the app is
-shown when it cannot be reached. Apply downloads the pack's config into the
-data folder and loads it like any other config, with the same dialog first.
-A pack's config may download files over https but may not name files on your
-computer. `rbxcache packs` prints the list and `rbxcache packs --apply <id>`
+The Packs page lists every config in the [`packs`](packs) folder of this
+repository, read from GitHub each time the app starts; no list is built into
+the app, so it needs the internet to show packs. Each pack shows one of the
+pictures it puts in, picked at random; click it for another. Apply downloads
+the pack's config into the data folder and loads it like any other config,
+with the same dialog first. A pack's config may download files over https but
+may not read files on your computer: a rule that does is left out, and the app
+says so. `rbxcache packs` prints the list and `rbxcache packs --apply <id>`
 applies one.
 
 The packs listed change sounds as well as images, and most of them change the
 font. The sound rules do nothing as shipped, for the reason given under
 [How asset IDs are matched](#how-asset-ids-are-matched).
 
-To add a pack, put its config under `packs/` and add an entry to `packs.json`:
+To add a pack, put its config under `packs/`; it is listed as soon as it is on
+GitHub, named after its file and described by what its rules put in. To give
+it a proper name, author, game and description, add an entry to `packs.json`:
 
 ```json
 { "id": "my-pack", "name": "My Pack", "author": "me", "game": "RIVALS",
@@ -303,7 +454,7 @@ window the Add button stays disabled and counts down; from a terminal,
 `rbxcache login` waits the same 5 seconds and Ctrl+C stops it.
 
 rbxcache has no Roblox login page of its own, and reads no cookie by itself.
-Open Manage > Account (or run `rbxcache login`) and paste in the account's
+Open Account (or run `rbxcache login`) and paste in the account's
 `.ROBLOSECURITY` cookie, which you copy yourself from that account's own,
 already signed-in browser session (in most browsers: developer tools (F12) >
 Application or Storage > Cookies > `https://www.roblox.com` > `.ROBLOSECURITY`
@@ -312,9 +463,11 @@ before adding it.
 
 - Several accounts can be added; one is in use at a time. Its name and avatar
   show at the bottom right of the window.
-- The cookie is kept encrypted for your Windows user (DPAPI) in
+- On Windows the cookie is kept encrypted for your Windows user (DPAPI) in
   `accounts.json` in the data folder, so the file is no use on another user or
-  computer.
+  computer. On Mac and Linux it is not encrypted: `accounts.json` can be read
+  only by your user, but anything running as you, or anyone with a copy of the
+  file, has the cookie.
 - Remove deletes an account from this computer at once, with one click
   (`rbxcache logout` from a terminal). This does not end the account's Roblox
   session: a cookie cannot be revoked the way a login token can. To be sure a
@@ -344,7 +497,7 @@ matching is the way to get sounds working.
 This needs a signed-in account (see [Signing in](#signing-in)). Without one the
 IDs tab is locked, and `rbxcache fetch` says so.
 
-The IDs tab under Manage takes asset IDs: numbers, links or `rbxassetid://`
+The IDs page takes asset IDs: numbers, links or `rbxassetid://`
 addresses, one or several. For each it shows what Roblox says in public about
 the asset (name, type, creator) and then one of three things:
 
@@ -368,7 +521,7 @@ the files), and `rbxcache gui --fetch <id>...` opens the window on the result.
 ### Updates
 
 On start the window asks GitHub once whether a newer release exists. If so, an
-"Update to ..." button appears in the sidebar, and the Info page lists what
+Info row in the rail says which version is out, and the Info page lists what
 changed in every version after yours, with a button for the release page. Help >
 Check for updates asks again, and `rbxcache update` does the same from a
 terminal. Nothing is downloaded or installed automatically.
@@ -377,6 +530,24 @@ The changes come from [`changelog.json`](changelog.json), which has an entry
 for every version. The first time a new version is started, a window lists
 what changed since the one used before. The Info page and `rbxcache changelog`
 show the same list.
+
+### Getting around
+
+Ctrl+K opens a bar in the middle of the window: type to go to any page, part of
+the cache or sky, or to run a common action (add configs, make a sky, turn the
+sky off, check for updates, open the log or the data folder); the arrow keys
+choose and Enter opens. The Lab, for testing whether Roblox reads a file again
+mid-game, is kept out of the way: hold the up arrow for a moment to show its
+tab above Packs, and again to hide it.
+
+The window is in the language Windows is set to (or `LANG` elsewhere) when
+rbxcache has it: German, Spanish, Filipino, French, Indonesian, Italian, Dutch,
+Polish, Portuguese, Vietnamese, Turkish, Russian, Ukrainian, Thai, Japanese,
+Korean and Chinese (simplified and traditional). View > Language picks another
+for the next start, and `RBXCACHE_LANG=<code>` overrides both. Anything else,
+or a translation or font that cannot be loaded, leaves it in English.
+Languages written right to left are not offered yet. Messages that name
+something, and errors, are in English.
 
 ### Command line
 
@@ -401,6 +572,8 @@ rbxcache identify <file>...            look up the asset IDs in configs
 rbxcache packs [--apply <id>]          list the known packs, or apply one
 rbxcache share <file>...               print the fingerprints known for a config's IDs
 rbxcache fetch <id>... [-o dir]        look asset IDs up, saving what Roblox hands out
+rbxcache sky [name|off] [--no-look]    list the skies, or apply one (closes Roblox); --no-look takes the look off too
+rbxcache open <file.pirxcy>            add the sky in a .pirxcy and open the window on Skies
 rbxcache login [cookie]                add an account by its .ROBLOSECURITY cookie
 rbxcache logout [user]                 remove an account from this computer
 rbxcache accounts                      list the added accounts
@@ -555,7 +728,19 @@ distance fields of the characters it needs are kept, in
 themselves are not included. The brands (Kira Cola, ZAPP, HOSHI, KURO Coffee, Sora
 Beer, BIG BUN, ONPU) are invented.
 
+The look's settings (the screen pass with its tone curves, soft shadows, water,
+fog, gloss, the wet look, sky reflections, terrain and grass) and picture skies are adapted from
+[SpawnTrap](https://github.com/Spawnorix/SpawnTrap) by Spawnorix, a fork of
+Bloxstrap, under the MIT License (`src/skies/hlsl/LICENSE-SpawnTrap.txt`). Its
+sharpening is a port of AMD's FidelityFX CAS, also MIT
+(`src/skies/hlsl/LICENSE-FidelityFX-CAS.txt`).
+
+The window is built with [egui](https://github.com/emilk/egui). A redesign of it
+on [rune](https://github.com/anomalyco/rune) by anomalyco, a native GPU UI
+framework, is being trialled; the rune version is not shipped yet.
+
 ## License
 
 rbxcache is released under the MIT License; see [LICENSE](LICENSE). The fonts
-named under Credits keep their own SIL Open Font License.
+named under Credits keep their own SIL Open Font License, and the parts adapted
+from SpawnTrap and FidelityFX CAS the MIT notices named there.

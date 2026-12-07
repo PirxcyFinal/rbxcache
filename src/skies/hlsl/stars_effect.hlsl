@@ -10,7 +10,7 @@
     float up = saturate(n.y);
 
     // A clear blue night: deep navy overhead, lighter and bluer toward the horizon.
-    float3 sky = lerp(float3(0.075, 0.16, 0.34), float3(0.028, 0.065, 0.17), smoothstep(0.0, 0.32, up));
+    float3 sky = lerp(HORIZON_COLOUR, float3(0.028, 0.065, 0.17), smoothstep(0.0, 0.32, up));
     sky = lerp(sky, float3(0.008, 0.018, 0.062), smoothstep(0.22, 1.0, up));
 
     // The Milky Way: a band of faint light across the sky with darker lanes of dust down it.
