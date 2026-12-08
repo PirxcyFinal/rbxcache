@@ -4,6 +4,7 @@
       "version": "2.0.0",
       "date": "2026-12-07",
       "changes": [
+        "The look says two things before it goes in: a note when you open its settings that these shaders are not bannable, since nothing is injected into Roblox and its memory is not modified, and a warning when you apply that it can drop your FPS immensely, is meant for cinematic use only and is not recommended for competitive or gameplay use.",
         "Nine new skies, each with its own settings: Fireworks over a harbour, Winter Night in the snowy pines, a Solar Eclipse on the game's sun, an erupting Volcano, Hot Air Balloons at sunrise, Autumn with falling leaves, a double Rainbow placed opposite the sun, a Ringed Planet over an alien horizon, and Motivation, which writes short lines across a sunrise sky: a different one in each of six places round the horizon, and a new set as you move round the map. They are marked work in progress until they have been seen in game.",
         "The Configs page: drag... reorder by priority with up/down arrows (the config higher in the list wins a clash by default), Enable all / Disable all, a live \"sets N assets\" count per config, and a clearer conflicts panel.",
         "Pin packs: right-click a pack to pin it to a Favourites row at the top of the Packs page.",

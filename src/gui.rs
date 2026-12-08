@@ -416,6 +416,8 @@ enum Action {
     ApplySharedSetup,
     /// Opens the window that sets up the look (the whole picture, see `skies::look`).
     LookSetup,
+    /// Open the look's settings, once its note has been read.
+    LookSetupOpen,
     /// Applies the look with these settings over the sky that is on; with none set, turns it off.
     LookApply(skies::Options),
     /// Saves the current look as a preset under this name.
@@ -939,6 +941,10 @@ struct App {
     launching: Option<(u64, Receiver<Result<String, String>>)>,
     /// When the pre-submit warning opened, in egui's clock. The cookie is not sent until [`account::SUBMIT_HOLD`] has passed.
     account_warn_from: Option<f64>,
+    /// When the look's "not bannable" note opened, in egui's clock. Its Continue waits [`account::SUBMIT_HOLD`], as the cookie warning does.
+    look_note_from: Option<f64>,
+    /// A look waiting behind the frame-rate warning for the user to say apply.
+    look_confirm: Option<skies::Options>,
     /// Avatar pictures by user ID, those already asked for, and where the answers arrive.
     avatars: HashMap<u64, egui::TextureHandle>,
     avatar_asked: HashSet<u64>,
@@ -1150,6 +1156,8 @@ impl App {
             account_error: None,
             launching: None,
             account_warn_from: None,
+            look_note_from: None,
+            look_confirm: None,
             avatars: HashMap::new(),
             avatar_asked: HashSet::new(),
             avatar_tx,
@@ -2456,6 +2464,10 @@ impl App {
                 Ok(String::new())
             }
             Action::LookSetup => {
+                self.look_note_from = Some(ctx.input(|i| i.time));
+                Ok(String::new())
+            }
+            Action::LookSetupOpen => {
                 // Every setting as the game has it, with the look that is on over them.
                 let (fields, defaults) = skies::look::fields();
                 let mut values = defaults.clone();
@@ -2517,11 +2529,11 @@ impl App {
             }
             Action::ApplyLookPreset(_) if self.sky_job.is_some() => Ok(String::new()),
             Action::ApplyLookPreset(i) => match self.settings.look_presets.get(i).cloned() {
-                Some((_, look)) => self.sky_now().map(|(effect, file, options)| {
-                    self.look_applying = Some(skies::look::changed(&look));
-                    self.start_sky(ctx, effect, file, options);
-                    String::new()
-                }),
+                // It is applied from the frame-rate warning.
+                Some((_, look)) => {
+                    self.look_confirm = Some(look);
+                    Ok(String::new())
+                }
                 None => Ok(String::new()),
             },
             Action::DeleteLookPreset(i) if i < self.settings.look_presets.len() => {
@@ -6684,6 +6696,58 @@ impl App {
         open && response.should_close()
     }
 
+    /// What is said about the look: before its settings open, that it is not bannable (Continue
+    /// waits [`account::SUBMIT_HOLD`], as the cookie warning does), and before one is applied, what it costs.
+    fn look_dialogs(&mut self, ctx: &egui::Context, actions: &mut Vec<Action>) {
+        if let Some(opened) = self.look_note_from {
+            let left = (account::SUBMIT_HOLD.as_secs_f64() - (ctx.input(|i| i.time) - opened)).max(0.0);
+            if left > 0.0 {
+                ctx.request_repaint_after(std::time::Duration::from_millis(100));
+            }
+            let (mut go, mut close) = (false, false);
+            let dismissed = self.modal(ctx, "look-note", true, |ui| {
+                ui.label(egui::RichText::new(tr("Before you set up the look")).size(18.0));
+                ui.add_space(4.0);
+                let note = tr("These shaders are NOT bannable as this doesn’t do anything like injecting code or modifying memory for Roblox.");
+                ui.add(egui::Label::new(egui::RichText::new(note).strong().color(theme::TEXT)).wrap());
+                ui.add_space(12.0);
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    let label = if left <= 0.0 { "Continue".to_string() } else { format!("Continue in {}", left.ceil() as u32) };
+                    go = ui.add_enabled(left <= 0.0, primary_button(&label)).clicked();
+                    close = ui.add(secondary_button("Cancel")).clicked();
+                });
+            });
+            if go {
+                actions.push(Action::LookSetupOpen);
+            }
+            if go || close || dismissed {
+                self.look_note_from = None;
+            }
+        }
+        if let Some(look) = self.look_confirm.take() {
+            let (mut go, mut close) = (false, false);
+            let dismissed = self.modal(ctx, "look-cost", true, |ui| {
+                ui.label(egui::RichText::new(tr("Before you apply this look")).size(18.0));
+                ui.add_space(4.0);
+                let cost = tr(
+                    "This can drop your FPS immensely, so consider that before applying. It is meant for cinematic purposes only and is NOT recommended for competitive or gameplay use.",
+                );
+                ui.add(egui::Label::new(egui::RichText::new(cost).strong().color(theme::WARN)).wrap());
+                ui.add_space(12.0);
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    go = ui.add(primary_button("Apply")).clicked();
+                    close = ui.add(secondary_button("Cancel")).clicked();
+                });
+            });
+            if go {
+                self.sky_setup = None;
+                actions.push(Action::LookApply(look));
+            } else if !(close || dismissed) {
+                self.look_confirm = Some(look);
+            }
+        }
+    }
+
     /// The warning that has to sit for [`account::SUBMIT_HOLD`] before the cookie is sent.
     fn account_warn_dialog(&mut self, ctx: &egui::Context, actions: &mut Vec<Action>) {
         let Some(opened) = self.account_warn_from else { return };
@@ -7278,7 +7342,11 @@ impl App {
         if preset {
             setup.values.extend(skies::look::REALISTIC.map(|(key, value)| (key.to_string(), vec![value])));
         }
-        if apply && setup.look {
+        if apply && setup.look && !skies::look::changed(&setup.values).is_empty() {
+            // Applied from the frame-rate warning; this window stays open under it.
+            self.look_confirm = Some(setup.values.clone());
+            self.sky_setup = Some(setup);
+        } else if apply && setup.look {
             actions.push(Action::LookApply(setup.values));
         } else if apply {
             actions.push(Action::SkyApplyTuned(setup.effect, setup.custom, setup.values));
@@ -7614,6 +7682,8 @@ impl App {
             || self.show_news
             || self.show_notice
             || self.account_warn_from.is_some()
+            || self.look_note_from.is_some()
+            || self.look_confirm.is_some()
             || self.palette.is_some()
         {
             return;
@@ -8558,6 +8628,7 @@ impl eframe::App for App {
         self.sky_offer_dialog(ctx);
         self.setup_offer_dialog(ctx, &mut actions);
         self.sky_setup_dialog(ctx, &mut actions);
+        self.look_dialogs(ctx, &mut actions);
         self.palette_dialog(ctx, &mut actions);
         self.bench_dialog(ctx, &mut actions);
         self.account_warn_dialog(ctx, &mut actions);
